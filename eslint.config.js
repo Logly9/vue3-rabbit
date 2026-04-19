@@ -8,6 +8,12 @@ export default defineConfig([
   {
     name: 'app/files-to-lint',
     files: ['**/*.{vue,js,mjs,jsx}'],
+    rules: {
+      // 完全关闭该规则
+      "vue/multi-word-component-names": ["error",{
+        "ignores":["index"]
+      }]
+    }
   },
 
   globalIgnores(['**/dist/**', '**/dist-ssr/**', '**/coverage/**']),
