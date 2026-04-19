@@ -1,6 +1,12 @@
+<script setup>
+import LayoutNav from './components/LayoutNav.vue';
+import LayoutHeader from './components/LayoutHeader.vue';
+import LayourFooter from './components/LayourFooter.vue';
+</script>
+
 <template>
-    <div>
-        Layout
-        <RouterView />
-    </div>
+    <LayoutNav />
+    <LayoutHeader />
+    <RouterView />
+    <LayourFooter />
 </template>
