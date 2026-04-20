@@ -18,7 +18,7 @@ onMounted(()=>getHot())
                 <RouterLink to="/">
                     <img :src=item.picture alt="" />
                     <p class="name">{{ item.title }}</p>
-                    <p class="desc">&yen;{{ item.alt }}</p>
+                    <p class="desc">{{ item.alt }}</p>
                 </RouterLink>
             </li>
         </ul>
@@ -59,6 +59,11 @@ onMounted(()=>getHot())
 
     .price {
       color: $priceColor;
+    }
+
+    .desc{
+      font-size:18px;
+      color:#999;
     }
   }
 }
