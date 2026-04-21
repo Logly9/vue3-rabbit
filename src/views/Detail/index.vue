@@ -4,6 +4,7 @@ import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 import DetailHot from './compoents/DetailHot.vue';
 import ImageView from '@/components/imageView/index.vue'
+import XtxSku from '@/components/XtxSku/index.vue'
 
 const route = useRoute()
 const goods = ref({})
@@ -12,6 +13,12 @@ const getGoods = async ()=>{
     goods.value = res.result
 }
 onMounted(()=>getGoods())
+
+// sku规格被操作
+const skuChange = (sku)=>{
+  console.log(sku);
+  
+}
 
 
 </script>
@@ -83,7 +90,7 @@ onMounted(()=>getGoods())
                 </dl>
               </div>
               <!-- sku组件 -->
-              
+              <XtxSku :goods="goods" @change="skuChange"/>
               <!-- 数据组件 -->
             
               <!-- 按钮组件 -->
