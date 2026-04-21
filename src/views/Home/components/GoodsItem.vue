@@ -13,7 +13,7 @@ defineProps({
         <img v-img-lazy ="goods.picture" alt=""/>
         <p class="name ellipsis">{{ goods.name }}</p>
         <p class="desc ellipsis">{{ goods.desc }}</p>
-        <p class="price ellipsis">{{ goods.price }}</p>
+        <p class="price ellipsis"><i>¥</i>{{ goods.price }}</p>
     </RouterLink>
 </template>
 
