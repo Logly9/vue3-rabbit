@@ -5,7 +5,7 @@ import { ref } from "vue";
 const form = ref({
   account: "",
   password: "",
-  agree:true
+  agree: true,
 });
 
 const rules = {
@@ -14,17 +14,27 @@ const rules = {
     { required: true, message: "密码不能为空", trigger: "blur" },
     { min: 6, max: 14, message: "密码长度不符", trigger: "blur" },
   ],
-  agree:[
+  agree: [
     {
-        validator:(rule,value,callback)=>{
-            if(value){
-                callback()
-            }else{
-                callback(new Error('请勾选协议'))
-            }
+      validator: (rule, value, callback) => {
+        if (value) {
+          callback();
+        } else {
+          callback(new Error("请勾选协议"));
         }
+      },
+    },
+  ],
+};
+
+//获取form实例
+const formRef = ref(null);
+const doLogin = () => {
+  formRef.value.validate((valid) => {
+    if (valid) {
+      //login
     }
-  ]
+  });
 };
 </script>
 
@@ -50,6 +60,7 @@ const rules = {
         <div class="account-box">
           <div class="form">
             <el-form
+              ref="formRef"
               :model="form"
               :rules="rules"
               label-position="right"
@@ -63,9 +74,11 @@ const rules = {
                 <el-input v-model="form.password" />
               </el-form-item>
               <el-form-item prop="agree" label-width="22px">
-                <el-checkbox size="large" v-model="form.agree"> 我已同意隐私条款和服务条款 </el-checkbox>
+                <el-checkbox size="large" v-model="form.agree">
+                  我已同意隐私条款和服务条款
+                </el-checkbox>
               </el-form-item>
-              <el-button size="large" class="subBtn">点击登录</el-button>
+              <el-button size="large" class="subBtn" @click="doLogin">点击登录</el-button>
             </el-form>
           </div>
         </div>
