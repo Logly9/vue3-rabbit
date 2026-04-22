@@ -1,22 +1,31 @@
 <script setup>
-import { ref } from 'vue';
+import { ref } from "vue";
 
 //表单校验(账户名+密码)
 const form = ref({
-    account:'',
-    password:''
-})
+  account: "",
+  password: "",
+  agree:true
+});
 
 const rules = {
-    account:[
-        {required:true,message:'用户名不能为空',trigger:'blur'}
-    ],
-    password:[
-        {required:true,message:'密码不能为空',trigger:'blur'},
-        {min:6,max:14,message:'密码长度不符',trigger:'blur'}
-    ]
-}
-
+  account: [{ required: true, message: "用户名不能为空", trigger: "blur" }],
+  password: [
+    { required: true, message: "密码不能为空", trigger: "blur" },
+    { min: 6, max: 14, message: "密码长度不符", trigger: "blur" },
+  ],
+  agree:[
+    {
+        validator:(rule,value,callback)=>{
+            if(value){
+                callback()
+            }else{
+                callback(new Error('请勾选协议'))
+            }
+        }
+    }
+  ]
+};
 </script>
 
 <template>
@@ -40,17 +49,21 @@ const rules = {
         </nav>
         <div class="account-box">
           <div class="form">
-            <el-form :model="form" :rules="rules" label-position="right" label-width="60px" status-icon>
+            <el-form
+              :model="form"
+              :rules="rules"
+              label-position="right"
+              label-width="60px"
+              status-icon
+            >
               <el-form-item prop="account" label="账户">
-                <el-input v-model="form.account"/>
+                <el-input v-model="form.account" />
               </el-form-item>
               <el-form-item prop="password" label="密码">
-                <el-input v-model="form.password"/>
+                <el-input v-model="form.password" />
               </el-form-item>
-              <el-form-item label-width="22px">
-                <el-checkbox size="large">
-                  我已同意隐私条款和服务条款
-                </el-checkbox>
+              <el-form-item prop="agree" label-width="22px">
+                <el-checkbox size="large" v-model="form.agree"> 我已同意隐私条款和服务条款 </el-checkbox>
               </el-form-item>
               <el-button size="large" class="subBtn">点击登录</el-button>
             </el-form>
@@ -95,8 +108,7 @@ const rules = {
       height: 132px;
       width: 100%;
       text-indent: -9999px;
-      background: url("@/assets/images/logo.png") no-repeat center 18px /
-        contain;
+      background: url("@/assets/images/logo.png") no-repeat center 18px / contain;
     }
   }
 
