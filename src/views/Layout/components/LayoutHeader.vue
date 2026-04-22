@@ -1,5 +1,6 @@
 <script setup>
 import { useCategoryStore } from "@/stores/category";
+import HeaderCart from "./HeaderCart.vue";
 const categoryStore = useCategoryStore();
 </script>
 
@@ -11,7 +12,9 @@ const categoryStore = useCategoryStore();
       </h1>
       <ul class="app-header-nav">
         <li class="home" v-for="item in categoryStore.categoryList" :key="item.id">
-          <RouterLink active-class="active" :to="`/category/${item.id}`">{{item.name}}</RouterLink>
+          <RouterLink active-class="active" :to="`/category/${item.id}`">{{
+            item.name
+          }}</RouterLink>
         </li>
       </ul>
 
@@ -20,7 +23,7 @@ const categoryStore = useCategoryStore();
         <input type="text" placeholder="搜一搜" />
       </div>
       <!-- 头部购物车 -->
-      <!-- <HeaderCart></HeaderCart> -->
+      <HeaderCart />
     </div>
   </header>
 </template>
