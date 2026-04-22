@@ -15,9 +15,13 @@ export const useCartStore = defineStore(
         cartList.value.push(goods);
       }
     };
+    const delCart = (skuId) => {
+      cartList.value = cartList.value.filter((item) => item.skuId !== skuId);
+    };
     return {
       cartList,
       addCart,
+      delCart,
     };
   },
   {
