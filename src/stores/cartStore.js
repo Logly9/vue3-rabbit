@@ -1,7 +1,7 @@
 // 封装购物车模块
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
-import { useUserStore } from "./user";
+import { useUserStore } from "./userStore";
 import { delCartAPI, findNewCartListAPI, insertCartAPI } from "@/apis/Cart";
 
 export const useCartStore = defineStore(
@@ -11,12 +11,16 @@ export const useCartStore = defineStore(
     const isLogin = computed(() => userStore.userInfo.token);
     const cartList = ref([]);
 
+    const updateNewList = async () => {
+      const res = await findNewCartListAPI();
+      cartList.value = res.result;
+    };
+
     const addCart = async (goods) => {
       const { skuId, count } = goods;
       if (isLogin.value) {
         await insertCartAPI({ skuId, count });
-        const res = await findNewCartListAPI();
-        cartList.value = res.result;
+        updateNewList();
       } else {
         const item = cartList.value.find((item) => goods.skuId === item.skuId);
         if (item) {
@@ -30,8 +34,7 @@ export const useCartStore = defineStore(
     const delCart = async (skuId) => {
       if (isLogin.value) {
         await delCartAPI([skuId]);
-        const res = await findNewCartListAPI();
-        cartList.value = res.result;
+        updateNewList();
       } else {
         cartList.value = cartList.value.filter((item) => item.skuId !== skuId);
       }
