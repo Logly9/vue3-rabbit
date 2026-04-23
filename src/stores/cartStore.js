@@ -1,5 +1,4 @@
 // 封装购物车模块
-
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 
@@ -26,8 +25,14 @@ export const useCartStore = defineStore(
       item.selected = selected;
     };
 
+    const allCheck = (selected) => {
+      cartList.value.forEach((item) => (item.selected = selected));
+    };
+
     const allCount = computed(() => cartList.value.reduce((a, c) => a + c.count, 0));
     const allPrice = computed(() => cartList.value.reduce((a, c) => a + c.count * c.price, 0));
+
+    const isAll = computed(() => cartList.value.every((item) => item.selected));
     return {
       cartList,
       addCart,
@@ -35,6 +40,8 @@ export const useCartStore = defineStore(
       allCount,
       allPrice,
       singleCheck,
+      isAll,
+      allCheck,
     };
   },
   {

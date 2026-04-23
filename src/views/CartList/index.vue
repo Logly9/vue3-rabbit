@@ -6,6 +6,10 @@ const cartStroe = useCartStore();
 const singleCheck = (i, selected) => {
   cartStroe.singleCheck(i.skuId, selected);
 };
+
+const allCheck = (selected) => {
+  cartStroe.allCheck(selected);
+};
 </script>
 
 <template>
@@ -16,7 +20,7 @@ const singleCheck = (i, selected) => {
           <thead>
             <tr>
               <th width="120">
-                <el-checkbox />
+                <el-checkbox :model-value="cartStroe.isAll" @change="allCheck" />
               </th>
               <th width="400">商品信息</th>
               <th width="220">单价</th>
