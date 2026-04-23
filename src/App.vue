@@ -1,14 +1,12 @@
-<script setup>
-
-</script>
+<script setup></script>
 
 <template>
-  <RouterView /> 
+  <RouterView />
 </template>
 
 <style scoped lang="scss">
-.test{
-  color:$priceColor;
+.test {
+  color: $priceColor;
 }
 header {
   line-height: 1.5;
