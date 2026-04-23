@@ -88,8 +88,8 @@ const allCheck = (selected) => {
       <!-- 操作栏 -->
       <div class="action">
         <div class="batch">
-          共 {{ cartStroe.allCount }} 件商品，已选择 {{}} 件，商品合计：
-          <span class="red">¥ {{ cartStroe.allPrice }} </span>
+          共 {{ cartStroe.allCount }} 件商品，已选择 {{ cartStroe.selectedCount }} 件，商品合计：
+          <span class="red">¥ {{ cartStroe.selectedPrice }} </span>
         </div>
         <div class="total">
           <el-button size="large" type="primary" @click="$router.push('/checkout')"
