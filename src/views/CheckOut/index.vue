@@ -11,6 +11,8 @@ const getInfo = async () => {
 onMounted(() => {
   getInfo();
 });
+
+const showDialog = ref(false);
 </script>
 
 <template>
