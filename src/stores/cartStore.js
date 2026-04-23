@@ -2,12 +2,11 @@
 import { defineStore } from "pinia";
 import { computed, ref } from "vue";
 import { useUserStore } from "./user";
-import { findNewCartListAPI, insertCartAPI } from "@/apis/Cart";
+import { delCartAPI, findNewCartListAPI, insertCartAPI } from "@/apis/Cart";
 
 export const useCartStore = defineStore(
   "cart",
   () => {
-    findNewCartListAPI;
     const userStore = useUserStore();
     const isLogin = computed(() => userStore.userInfo.token);
     const cartList = ref([]);
@@ -28,8 +27,14 @@ export const useCartStore = defineStore(
       }
     };
 
-    const delCart = (skuId) => {
-      cartList.value = cartList.value.filter((item) => item.skuId !== skuId);
+    const delCart = async (skuId) => {
+      if (isLogin.value) {
+        await delCartAPI([skuId]);
+        const res = await findNewCartListAPI();
+        cartList.value = res.result;
+      } else {
+        cartList.value = cartList.value.filter((item) => item.skuId !== skuId);
+      }
     };
 
     const singleCheck = (skuId, selected) => {
