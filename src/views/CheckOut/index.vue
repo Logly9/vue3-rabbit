@@ -1,6 +1,8 @@
 <script setup>
-import { getCheckInfoAPI } from "@/apis/checkout";
+import { getCheckInfoAPI, createOrderAPI } from "@/apis/checkout";
+import { useCartStore } from "@/stores/cartStore";
 import { onMounted, ref } from "vue";
+import { useRouter } from "vue-router";
 const checkInfo = ref({}); // 订单对象
 const curAddress = ref({}); // // 默认地址
 const getInfo = async () => {
@@ -23,6 +25,35 @@ const confirm = () => {
   curAddress.value = activeAddress.value;
   showDialog.value = false;
   activeAddress.value = {};
+};
+
+const cartStore = useCartStore();
+const router = useRouter();
+const createOrder = async () => {
+  const res = await createOrderAPI({
+    deliveryTimeType: 1,
+    payType: 1,
+    payChannel: 1,
+    buyerMessage: "",
+    goods: checkInfo.value.goods.map((item) => {
+      return {
+        skuId: item.skuId,
+        count: item.count,
+      };
+    }),
+    addressId: curAddress.value.id,
+  });
+  console.log("this is res", res);
+
+  const orderId = res.result.id;
+  router.push({
+    path: "/pay",
+    query: {
+      id: orderId,
+    },
+  });
+  // 更新购物车
+  cartStore.updateNewList();
 };
 </script>
 
