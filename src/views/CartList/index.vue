@@ -2,6 +2,10 @@
 import { useCartStore } from "@/stores/cartStore";
 
 const cartStroe = useCartStore();
+
+const singleCheck = (i, selected) => {
+  cartStroe.singleCheck(i.skuId, selected);
+};
 </script>
 
 <template>
@@ -26,7 +30,10 @@ const cartStroe = useCartStore();
             <tr v-for="i in cartStroe.cartList" :key="i.id">
               <td>
                 <!-- 单选框 -->
-                <el-checkbox />
+                <el-checkbox
+                  :model-value="i.selected"
+                  @change="(selected) => singleCheck(i, selected)"
+                />
               </td>
               <td>
                 <div class="goods">

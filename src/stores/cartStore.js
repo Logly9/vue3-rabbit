@@ -7,6 +7,7 @@ export const useCartStore = defineStore(
   "cart",
   () => {
     const cartList = ref([]);
+
     const addCart = (goods) => {
       const item = cartList.value.find((item) => goods.skuId === item.skuId);
       if (item) {
@@ -15,9 +16,16 @@ export const useCartStore = defineStore(
         cartList.value.push(goods);
       }
     };
+
     const delCart = (skuId) => {
       cartList.value = cartList.value.filter((item) => item.skuId !== skuId);
     };
+
+    const singleCheck = (skuId, selected) => {
+      const item = cartList.value.find((item) => item.skuId === skuId);
+      item.selected = selected;
+    };
+
     const allCount = computed(() => cartList.value.reduce((a, c) => a + c.count, 0));
     const allPrice = computed(() => cartList.value.reduce((a, c) => a + c.count * c.price, 0));
     return {
@@ -26,6 +34,7 @@ export const useCartStore = defineStore(
       delCart,
       allCount,
       allPrice,
+      singleCheck,
     };
   },
   {
