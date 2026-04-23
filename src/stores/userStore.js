@@ -3,7 +3,7 @@ import { loginAPI } from "@/apis/user";
 import { defineStore } from "pinia";
 import { ref } from "vue";
 import { useCartStore } from "./cartStore";
-import { mergeCartAPI } from "@/apis/Cart";
+import { mergeCartAPI } from "@/apis/cart";
 
 export const useUserStore = defineStore(
   "user",
