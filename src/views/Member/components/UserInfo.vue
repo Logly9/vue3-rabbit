@@ -1,17 +1,18 @@
 <script setup>
-// import { useUserStore } from "@/stores/user";
-// import { getLikeListAPI } from "@/apis/user";
-// import { onMounted, ref } from "vue";
-// import GoodsItem from "@/views/Home/components/GoodsItem.vue";
-// const userStore = useUserStore();
+import { useUserStore } from "@/stores/userStore";
+import { getLikeListAPI } from "@/apis/user";
+import { onMounted, ref } from "vue";
+import GoodsItem from "@/views/Home/components/GoodsItem.vue";
 
-// const likeList = ref([]);
-// const getLikeList = async () => {
-//   const res = await getLikeListAPI({ limit: 4 });
-//   likeList.value = res.result;
-// };
+const userStore = useUserStore();
 
-// onMounted(() => getLikeList());
+const likeList = ref([]);
+const getLikeList = async () => {
+  const res = await getLikeListAPI({ limit: 4 });
+  likeList.value = res.result;
+};
+
+onMounted(() => getLikeList());
 </script>
 
 <template>
