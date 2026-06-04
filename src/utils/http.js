@@ -5,7 +5,7 @@ import { useUserStore } from "@/stores/userStore";
 import router from "@/router";
 
 const httpInstance = axios.create({
-  baseURL: "http://pcapi-xiaotuxian-front-devtest.itheima.net",
+  baseURL: "https://apipc-xiaotuxian-front.itheima.net",
   timeout: 50000,
 });
 
